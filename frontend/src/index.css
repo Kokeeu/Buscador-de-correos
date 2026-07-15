@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-canvas: #05060f;
+  --color-steel-plate: #2f343e;
+  --color-fog-veil: #9da7ba;
+  --color-moon-mist: #c7d3ea;
+  --color-frost-glow: #d1e4fa;
+  --color-ice-highlight: #d8ecf8;
+  --color-pure-white: #ffffff;
+  --color-void-violet: #663af3;
+  --color-blueprint-blue: #b6d9fc;
+  --color-gridline-blue: #3f4959;
+  --color-glass-edge: #bad7f71f;
+  --color-luminous-fill: #c7d3ea1f;
+
+  --font-untitled-sans: 'Untitled Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-aeonikpro: 'aeonikPro', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-dotdigital: 'dotDigital', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@font-face {
+  font-family: 'aeonikPro';
+  src: local('Space Grotesk');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'dotDigital';
+  src: local('JetBrains Mono');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Untitled Sans';
+  src: local('Inter');
+  font-weight: 400 500 600 700;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100svh;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-untitled-sans);
+  background-color: var(--color-midnight-canvas);
+  color: var(--color-frost-glow);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+::selection {
+  background-color: var(--color-void-violet);
+  color: var(--color-pure-white);
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.glass-card {
+  background: rgba(186, 214, 247, 0.03);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 1px rgba(199, 211, 234, 0.12),
+    inset 0 24px 48px rgba(199, 211, 234, 0.05),
+    0 24px 32px rgba(6, 6, 14, 0.7);
+}
+
+.glass-button {
+  background: rgba(186, 214, 247, 0.06);
+  border: 1px solid rgba(186, 215, 247, 0.12);
+  border-radius: 999px;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.glass-button:hover {
+  background: rgba(186, 214, 247, 0.12);
+}
+
+.text-gradient {
+  background: linear-gradient(0deg, #d8ecf8 0%, #98c0ef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
