@@ -1,17 +1,20 @@
 import EyebrowLabel from './EyebrowLabel'
-
-const features = [
-  { icon: '🔍', label: 'Buscar' },
-  { icon: '🌐', label: 'Scrapear' },
-  { icon: '📧', label: 'Extraer correos' },
-  { icon: '📤', label: 'Exportar CSV' },
-]
+import { useLanguage } from '../i18n/useLanguage.jsx'
 
 export default function Features() {
+  const { t } = useLanguage()
+
+  const features = [
+    { icon: '🔍', label: t('features.search') },
+    { icon: '🌐', label: t('features.scrape') },
+    { icon: '📧', label: t('features.extract') },
+    { icon: '📤', label: t('features.export') },
+  ]
+
   return (
     <section className="relative z-10 px-6 md:px-12 py-16">
       <div className="max-w-[1200px] mx-auto">
-        <EyebrowLabel>Como funciona</EyebrowLabel>
+        <EyebrowLabel>{t('features.eyebrow')}</EyebrowLabel>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4 md:gap-8">
           {features.map((f, idx) => (
             <div key={idx} className="flex items-center gap-4">

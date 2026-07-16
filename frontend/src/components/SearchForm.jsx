@@ -3,10 +3,12 @@ import GlassCard from './GlassCard'
 import GlassButton from './GlassButton'
 import Input from './Input'
 import MapPicker from './MapPicker'
+import { useLanguage } from '../i18n/useLanguage.jsx'
 
 const API_URL = 'http://localhost:5000/api'
 
 export default function SearchForm({ onSearch, loading }) {
+  const { t } = useLanguage()
   const [tipo, setTipo] = useState('coordenadas')
   const [lat, setLat] = useState('9.9281')
   const [lng, setLng] = useState('-84.0907')
@@ -27,7 +29,7 @@ export default function SearchForm({ onSearch, loading }) {
   const usarMiUbicacion = () => {
     setGeoError(null)
     if (!navigator.geolocation) {
-      setGeoError('Tu navegador no soporta geolocalizacion')
+      setGeoError(t('searchForm.browserNoGeolocation'))
       return
     }
     navigator.geolocation.getCurrentPosition(
@@ -36,7 +38,7 @@ export default function SearchForm({ onSearch, loading }) {
         setLng(pos.coords.longitude.toFixed(6))
       },
       (err) => {
-        setGeoError(`No se pudo obtener tu ubicacion: ${err.message}`)
+        setGeoError(t('searchForm.locationError', { error: err.message }))
       }
     )
   }
@@ -44,7 +46,7 @@ export default function SearchForm({ onSearch, loading }) {
   const buscarDireccion = async () => {
     setDireccionError(null)
     if (!direccion.trim()) {
-      setDireccionError('Escribe una direccion o ciudad')
+      setDireccionError(t('searchForm.enterAddress'))
       return
     }
     setDireccionLoading(true)
@@ -52,7 +54,7 @@ export default function SearchForm({ onSearch, loading }) {
       const res = await fetch(`${API_URL}/geocodificar?q=${encodeURIComponent(direccion)}`)
       const data = await res.json()
       if (!data.ok) {
-        setDireccionError(data.error || 'No se encontro la direccion')
+        setDireccionError(data.error || t('searchForm.addressNotFound'))
       } else {
         setLat(data.lat.toFixed(6))
         setLng(data.lng.toFixed(6))
@@ -91,31 +93,31 @@ export default function SearchForm({ onSearch, loading }) {
               onClick={() => setTipo('coordenadas')}
               className={tipo === 'coordenadas' ? 'bg-luminous-fill' : ''}
             >
-              Coordenadas
+              {t('searchForm.coordinates')}
             </GlassButton>
             <GlassButton
               type="button"
               onClick={() => setTipo('query')}
               className={tipo === 'query' ? 'bg-luminous-fill' : ''}
             >
-              Texto libre
+              {t('searchForm.freeText')}
             </GlassButton>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {tipo === 'coordenadas' ? (
               <>
-                <Input label="Latitud" type="number" step="any" value={lat} onChange={(e) => setLat(e.target.value)} required />
-                <Input label="Longitud" type="number" step="any" value={lng} onChange={(e) => setLng(e.target.value)} required />
-                <Input label="Radio (m)" type="number" value={radio} onChange={(e) => setRadio(e.target.value)} required />
-                <Input label="Max resultados" type="number" value={maxResultados} onChange={(e) => setMaxResultados(e.target.value)} required />
+                <Input label={t('searchForm.latitude')} type="number" step="any" value={lat} onChange={(e) => setLat(e.target.value)} required />
+                <Input label={t('searchForm.longitude')} type="number" step="any" value={lng} onChange={(e) => setLng(e.target.value)} required />
+                <Input label={t('searchForm.radius')} type="number" value={radio} onChange={(e) => setRadio(e.target.value)} required />
+                <Input label={t('searchForm.maxResults')} type="number" value={maxResultados} onChange={(e) => setMaxResultados(e.target.value)} required />
               </>
             ) : (
               <>
                 <div className="md:col-span-2">
-                  <Input label="Query" type="text" placeholder="restaurantes en Costa Rica" value={query} onChange={(e) => setQuery(e.target.value)} required />
+                  <Input label={t('searchForm.query')} type="text" placeholder={t('searchForm.queryPlaceholder')} value={query} onChange={(e) => setQuery(e.target.value)} required />
                 </div>
-                <Input label="Max resultados" type="number" value={maxResultados} onChange={(e) => setMaxResultados(e.target.value)} required />
+                <Input label={t('searchForm.maxResults')} type="number" value={maxResultados} onChange={(e) => setMaxResultados(e.target.value)} required />
               </>
             )}
           </div>
@@ -125,9 +127,9 @@ export default function SearchForm({ onSearch, loading }) {
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex gap-2">
                   <Input
-                    label="Direccion o ciudad"
+                    label={t('searchForm.address')}
                     type="text"
-                    placeholder="San Jose, Costa Rica"
+                    placeholder={t('searchForm.addressPlaceholder')}
                     value={direccion}
                     onChange={(e) => setDireccion(e.target.value)}
                     className="flex-1"
@@ -138,7 +140,7 @@ export default function SearchForm({ onSearch, loading }) {
                     disabled={direccionLoading}
                     className="self-end"
                   >
-                    {direccionLoading ? 'Buscando...' : 'Buscar'}
+                    {direccionLoading ? t('searchForm.searching') : t('searchForm.searchAddress')}
                   </GlassButton>
                 </div>
                 <div className="flex items-end">
@@ -147,7 +149,7 @@ export default function SearchForm({ onSearch, loading }) {
                     onClick={usarMiUbicacion}
                     className="text-sm font-medium text-frost-glow underline underline-offset-4 decoration-frost-glow/50 hover:text-moon-mist"
                   >
-                    Usar mi ubicacion actual
+                    {t('searchForm.useMyLocation')}
                   </button>
                 </div>
               </div>
@@ -160,7 +162,7 @@ export default function SearchForm({ onSearch, loading }) {
 
           <div className="mt-8 flex flex-col md:flex-row md:items-center gap-6">
             <GlassButton type="submit" disabled={loading}>
-              {loading ? 'Buscando...' : 'Buscar correos'}
+              {loading ? t('searchForm.searching') : t('searchForm.searchEmails')}
             </GlassButton>
 
             <label className="inline-flex items-center gap-3 cursor-pointer">
@@ -170,7 +172,7 @@ export default function SearchForm({ onSearch, loading }) {
                 onChange={(e) => setSoloConCorreo(e.target.checked)}
                 className="w-5 h-5 accent-void-violet border-glass-edge rounded"
               />
-              <span className="text-sm text-frost-glow">Solo negocios con correo</span>
+              <span className="text-sm text-frost-glow">{t('searchForm.onlyWithEmail')}</span>
             </label>
           </div>
         </form>

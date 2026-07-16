@@ -9,10 +9,12 @@ import GlassCard from './components/GlassCard'
 import Features from './components/Features'
 
 import ToastContainer from './components/ToastContainer'
+import { useLanguage } from './i18n/useLanguage.jsx'
 
 const API_URL = 'http://localhost:5000/api'
 
 function App() {
+  const { t } = useLanguage()
   const [resultados, setResultados] = useState([])
   const [meta, setMeta] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -67,7 +69,7 @@ function App() {
       })
       const data = await response.json()
       if (!data.ok || !data.session_id) {
-        setError(data.error || 'Error al iniciar la busqueda')
+        setError(data.error || t('app.searchStartError'))
         setLoading(false)
         return
       }
@@ -90,17 +92,17 @@ function App() {
             : msg.data
           setResultados(filtrados)
           setMeta(msg.meta || null)
-          addToast(`Busqueda completada: ${filtrados.length} resultados`)
+          addToast(t('app.searchCompleted', { count: filtrados.length }))
           finalizarBusqueda()
         } else if (msg.estado === 'error') {
-          setError(msg.error || 'Error en la busqueda')
-          addToast(msg.error || 'Error en la busqueda')
+          setError(msg.error || t('app.searchError'))
+          addToast(msg.error || t('app.searchError'))
           finalizarBusqueda()
         }
       }
 
       es.onerror = () => {
-        setError('Error de conexion con el servidor de progreso')
+        setError(t('app.progressConnectionError'))
         finalizarBusqueda()
       }
     } catch (err) {
@@ -123,7 +125,7 @@ function App() {
       a.download = 'resultados.csv'
       a.click()
       window.URL.revokeObjectURL(url)
-      addToast('CSV descargado')
+      addToast(t('app.csvDownloaded'))
     } catch (err) {
       setError(err.message)
       addToast(err.message)
@@ -166,16 +168,16 @@ function App() {
             <GlassCard>
               <div className="flex flex-wrap gap-8">
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">Consultados</span>
+                  <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">{t('app.consulted')}</span>
                   <span className="font-aeonikpro text-2xl font-medium text-pure-white">{meta.total_consultados}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">Con correo</span>
+                  <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">{t('app.withEmail')}</span>
                   <span className="font-aeonikpro text-2xl font-medium text-pure-white">{meta.total_con_correo}</span>
                 </div>
                 {meta.solo_con_correo && (
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">Descartados</span>
+                    <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">{t('app.discarded')}</span>
                     <span className="font-aeonikpro text-2xl font-medium text-pure-white">
                       {meta.total_consultados - meta.total_con_correo}
                     </span>
@@ -183,7 +185,7 @@ function App() {
                 )}
                 {meta.solo_con_correo && meta.paginas_consultadas && (
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">Paginas consultadas</span>
+                    <span className="text-[10px] uppercase tracking-[0.1em] text-moon-mist block">{t('app.pagesConsulted')}</span>
                     <span className="font-aeonikpro text-2xl font-medium text-pure-white">{meta.paginas_consultadas}</span>
                   </div>
                 )}
@@ -199,7 +201,7 @@ function App() {
         {!loading && resultados.length === 0 && meta && (
           <div className="max-w-[1200px] mx-auto px-6 md:px-12 pt-8 pb-12 text-center">
             <p className="text-base text-fog-veil">
-              No se encontraron negocios con correo en esta busqueda.
+              {t('app.noBusinessWithEmail')}
             </p>
           </div>
         )}
@@ -207,7 +209,7 @@ function App() {
       
       <footer className="relative z-10 py-12 px-6 md:px-12 text-center">
         <div className="max-w-[1200px] mx-auto text-sm text-moon-mist">
-          Buscador de correos de negocios locales
+          {t('app.footer')}
         </div>
       </footer>
       <ToastContainer toasts={toasts} onClose={removeToast} />

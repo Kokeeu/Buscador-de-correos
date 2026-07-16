@@ -2,8 +2,10 @@ import { useState, useMemo } from 'react'
 import GlassCard from './GlassCard'
 import GlassButton from './GlassButton'
 import Input from './Input'
+import { useLanguage } from '../i18n/useLanguage.jsx'
 
 export default function ResultsTable({ resultados, onExport }) {
+  const { t } = useLanguage()
   const [filtro, setFiltro] = useState('')
 
   const resultadosFiltrados = useMemo(() => {
@@ -25,17 +27,17 @@ export default function ResultsTable({ resultados, onExport }) {
     <section className="max-w-[1200px] mx-auto px-6 md:px-12 py-12">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
         <h2 className="font-aeonikpro text-[28px] leading-[1.14] font-medium text-gradient">
-          Resultados ({resultadosFiltrados.length})
+          {t('resultsTable.title', { count: resultadosFiltrados.length })}
         </h2>
         <GlassButton onClick={onExport}>
-          Descargar CSV
+          {t('resultsTable.downloadCsv')}
         </GlassButton>
       </div>
 
       <div className="mb-6">
         <Input
           type="text"
-          placeholder="Filtrar por nombre, URL o correo..."
+          placeholder={t('resultsTable.filterPlaceholder')}
           value={filtro}
           onChange={(e) => setFiltro(e.target.value)}
         />
@@ -43,17 +45,17 @@ export default function ResultsTable({ resultados, onExport }) {
 
       {resultadosFiltrados.length === 0 ? (
         <GlassCard className="text-center py-12">
-          <p className="text-base text-fog-veil">No hay resultados que coincidan con el filtro.</p>
+          <p className="text-base text-fog-veil">{t('resultsTable.noFilterResults')}</p>
         </GlassCard>
       ) : (
         <GlassCard className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(186, 215, 247, 0.12)' }}>
-                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist pr-4">Nombre</th>
-                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist pr-4">URL</th>
-                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist pr-4">Correos</th>
-                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist">Notas</th>
+                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist pr-4">{t('resultsTable.name')}</th>
+                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist pr-4">{t('resultsTable.url')}</th>
+                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist pr-4">{t('resultsTable.emails')}</th>
+                <th className="pb-4 text-[12px] uppercase tracking-[0.05em] font-medium text-moon-mist">{t('resultsTable.notes')}</th>
               </tr>
             </thead>
             <tbody>
